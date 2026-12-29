@@ -1,6 +1,6 @@
 import { faqs, positioning } from './positioning'
 
-const BASE_URL = 'https://solomonmarvelous.com'
+const BASE_URL = 'https://www.solomonmarvel.com'
 
 function replaceLdJson(schemas: object[]) {
   document.querySelectorAll('script[data-profile-ld]').forEach(el => el.remove())

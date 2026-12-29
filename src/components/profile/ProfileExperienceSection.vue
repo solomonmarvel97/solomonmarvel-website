@@ -37,8 +37,7 @@ function onLeave(company: string) {
     itemtype="https://schema.org/Person"
   >
     <h2
-      class="text-[11px] uppercase tracking-wider mb-4"
-      :class="isDark ? 'text-[#444]' : 'text-[#aaa]'"
+      class="text-[11px] uppercase tracking-wider mb-4 text-muted-foreground"
       data-writing-label
     >Experience</h2>
     <ol
@@ -52,8 +51,7 @@ function onLeave(company: string) {
         itemscope
         itemtype="https://schema.org/Organization"
         data-writing-row
-        class="rounded-xl border transition-colors duration-200"
-        :class="isDark ? 'border-[#1e1e1c] bg-[#141412]' : 'border-[#e8e5de] bg-white'"
+        class="rounded-sm border transition-colors duration-200 border-border bg-card"
         @pointerenter="onEnter(group.company)"
         @pointerleave="onLeave(group.company)"
       >
@@ -66,24 +64,20 @@ function onLeave(company: string) {
         >
           <span class="min-w-0">
             <span
-              class="block text-[13px] font-medium leading-snug"
-              :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'"
+              class="block text-[13px] font-normal leading-snug text-foreground"
               itemprop="name"
             >{{ group.company }}</span>
             <span
               v-if="group.detail"
-              class="mt-0.5 block text-[11px] leading-snug"
-              :class="isDark ? 'text-[#5c5c58]' : 'text-[#9a9a94]'"
+              class="mt-0.5 block text-[11px] leading-snug text-muted-foreground"
             >{{ group.detail }}</span>
             <span
               v-if="!isOpen(group.company)"
-              class="mt-1 block text-[11px] leading-snug"
-              :class="isDark ? 'text-[#555]' : 'text-[#888]'"
+              class="mt-1 block text-[11px] leading-snug text-muted-foreground"
             >{{ group.roles[0]?.role }}{{ group.roles.length > 1 ? ` · +${group.roles.length - 1}` : '' }}</span>
           </span>
           <span
-            class="mt-0.5 shrink-0 text-[11px] tabular-nums"
-            :class="isDark ? 'text-[#555]' : 'text-[#aaa]'"
+            class="mt-0.5 shrink-0 text-[11px] tabular-nums text-muted-foreground"
             aria-hidden="true"
           >{{ isOpen(group.company) ? '−' : '+' }}</span>
         </button>
@@ -95,12 +89,10 @@ function onLeave(company: string) {
         >
           <div class="overflow-hidden">
             <div
-              class="border-t px-3.5 pt-2.5"
-              :class="isDark ? 'border-[#1e1e1c]' : 'border-[#e8e5de]'"
+              class="border-t px-3.5 pt-2.5 border-border"
             >
               <p
-                class="mb-2 text-[12px] leading-[1.55]"
-                :class="isDark ? 'text-[#888]' : 'text-[#666]'"
+                class="mb-2 text-[12px] leading-[1.55] text-muted-foreground"
               >{{ group.summary }}</p>
               <ul
                 class="list-none p-0 m-0 pb-1"
@@ -112,14 +104,12 @@ function onLeave(company: string) {
                   class="flex items-baseline justify-between gap-3 py-1.5"
                 >
                   <span
-                    class="min-w-0 text-[12px] leading-snug"
-                    :class="isDark ? 'text-[#aaa]' : 'text-[#555]'"
+                    class="min-w-0 text-[12px] leading-snug text-foreground/80"
                     itemprop="jobTitle"
                   >{{ item.role }}</span>
                   <span
                     v-if="item.period"
-                    class="shrink-0 text-[11px] tabular-nums"
-                    :class="isDark ? 'text-[#444]' : 'text-[#aaa]'"
+                    class="shrink-0 text-[11px] tabular-nums text-muted-foreground"
                   >{{ item.period }}</span>
                 </li>
               </ul>
@@ -127,16 +117,14 @@ function onLeave(company: string) {
                 <RouterLink
                   v-if="group.page"
                   :to="group.page"
-                  class="inline-block text-[11px] font-medium underline-offset-2 hover:underline"
-                  :class="isDark ? 'text-[#e8e5de]' : 'text-[#1a1a1a]'"
+                  class="inline-block text-[11px] font-normal underline-offset-2 hover:underline text-foreground"
                 >Read more</RouterLink>
                 <a
                   v-if="group.url"
                   :href="group.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-block text-[11px] font-medium underline-offset-2 hover:underline"
-                  :class="isDark ? 'text-[#888]' : 'text-[#777]'"
+                  class="inline-block text-[11px] font-normal underline-offset-2 hover:underline text-muted-foreground"
                   itemprop="url"
                 >Visit site</a>
               </div>

@@ -16,14 +16,14 @@ const description = seo.jobboxDescription
 usePageMeta({
   title,
   description,
-  canonical: 'https://solomonmarvelous.com/jobbox',
+  canonical: 'https://www.solomonmarvel.com/jobbox',
   keywords: seo.keywords + ', JobBox, AI-native recruitment workspace, recruitment workspace, HR platform',
   og: {
     type: 'website',
     title,
     description,
-    url: 'https://solomonmarvelous.com/jobbox',
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    url: 'https://www.solomonmarvel.com/jobbox',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageWidth: 1200,
     imageHeight: 630,
     imageAlt: seo.imageAlt,
@@ -31,7 +31,7 @@ usePageMeta({
   twitter: {
     title,
     description,
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageAlt: seo.imageAlt,
   },
 })

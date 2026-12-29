@@ -63,21 +63,21 @@ function rejectNonEssentialAndClose() {
 
 function modalShellClass() {
   return [
-    'relative w-[min(92vw,440px)] max-h-[min(85vh,640px)] overflow-y-auto rounded-2xl shadow-2xl',
-    isDark.value ? 'bg-[#1a1a18] ring-1 ring-white/10' : 'bg-white ring-1 ring-black/10',
+    'relative w-[min(92vw,440px)] max-h-[min(85vh,640px)] overflow-y-auto rounded-sm shadow-2xl',
+    'bg-card ring-1 ring-border',
   ].join(' ')
 }
 
 function modalTitleClass() {
-  return isDark.value ? 'text-[#e8e5de]' : 'text-[#1a1a1a]'
+  return 'text-foreground'
 }
 
 function modalBodyClass() {
-  return isDark.value ? 'text-[#a3a29a]' : 'text-[#57606a]'
+  return 'text-muted-foreground'
 }
 
 function rowBorderClass() {
-  return isDark.value ? 'border-[#2a2a28]' : 'border-[#e8eaed]'
+  return 'border-border'
 }
 </script>
 
@@ -90,13 +90,12 @@ function rowBorderClass() {
           class="sticky top-0 z-[1] flex items-start justify-between gap-3 border-b px-5 py-4"
           :class="rowBorderClass"
         >
-          <h2 class="m-0 pr-8 text-[1.125rem] font-semibold leading-snug" :class="modalTitleClass">
-            Cookies &amp; storage - solomonmarvelous.com
+          <h2 class="m-0 pr-8 text-[1.125rem] font-normal leading-snug" :class="modalTitleClass">
+            Cookies &amp; storage - solomonmarvel.com
           </h2>
           <button
             type="button"
-            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors"
-            :class="isDark ? 'text-[#aaa] hover:bg-white/10 hover:text-[#e8e5de]' : 'text-[#555] hover:bg-black/5 hover:text-[#1a1a1a]'"
+            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-colors text-foreground/80 hover:bg-accent hover:text-foreground"
             aria-label="Close"
             @click="closeCookieModal"
           >
@@ -115,7 +114,7 @@ function rowBorderClass() {
         <div class="px-5 pb-2">
           <div class="flex items-start justify-between gap-4 border-b py-4 first:pt-0" :class="rowBorderClass">
             <div class="min-w-0">
-              <p class="m-0 text-[14px] font-medium" :class="modalTitleClass">Strictly necessary</p>
+              <p class="m-0 text-[14px] font-normal" :class="modalTitleClass">Strictly necessary</p>
               <p class="mt-1 mb-0 text-[12px] leading-snug" :class="modalBodyClass">
                 Required so pages load and basic security works. Cannot be disabled.
               </p>
@@ -127,7 +126,7 @@ function rowBorderClass() {
             <div class="min-w-0">
               <label
                 for="cookie-functional"
-                class="m-0 block cursor-pointer text-[14px] font-medium"
+                class="m-0 block cursor-pointer text-[14px] font-normal"
                 :class="modalTitleClass"
               >
                 Functional
@@ -144,7 +143,7 @@ function rowBorderClass() {
             <div class="min-w-0">
               <label
                 for="cookie-analytics"
-                class="m-0 block cursor-pointer text-[14px] font-medium"
+                class="m-0 block cursor-pointer text-[14px] font-normal"
                 :class="modalTitleClass"
               >
                 Analytics &amp; performance
@@ -161,7 +160,7 @@ function rowBorderClass() {
             <div class="min-w-0">
               <label
                 for="cookie-marketing"
-                class="m-0 block cursor-pointer text-[14px] font-medium"
+                class="m-0 block cursor-pointer text-[14px] font-normal"
                 :class="modalTitleClass"
               >
                 Marketing
@@ -187,7 +186,7 @@ function rowBorderClass() {
               Reject non-essential
             </Button>
           </div>
-          <Button type="button" variant="default" size="sm" class="text-[12px] font-semibold" @click="saveCookiePreferences">
+          <Button type="button" variant="default" size="sm" class="text-[12px] font-normal" @click="saveCookiePreferences">
             Save preferences
           </Button>
         </div>
@@ -203,13 +202,12 @@ function rowBorderClass() {
           class="sticky top-0 z-[1] flex items-start justify-between gap-3 border-b px-5 py-4"
           :class="rowBorderClass"
         >
-          <h2 class="m-0 pr-8 text-[1.125rem] font-semibold leading-snug" :class="modalTitleClass">
+          <h2 class="m-0 pr-8 text-[1.125rem] font-normal leading-snug" :class="modalTitleClass">
             Personal information &amp; advertising choices
           </h2>
           <button
             type="button"
-            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors"
-            :class="isDark ? 'text-[#aaa] hover:bg-white/10 hover:text-[#e8e5de]' : 'text-[#555] hover:bg-black/5 hover:text-[#1a1a1a]'"
+            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-colors text-foreground/80 hover:bg-accent hover:text-foreground"
             aria-label="Close"
             @click="closePrivacyModal"
           >
@@ -221,26 +219,24 @@ function rowBorderClass() {
           <p class="m-0 text-[13px] leading-relaxed" :class="modalBodyClass">
             Depending on where you live, you may be able to limit how personal information is used for advertising or
             certain types of sharing beyond what is essential to show this site. Use the control below to record a
-            preference on <strong class="font-medium" :class="modalTitleClass">this browser only</strong>.
+            preference on <strong class="font-normal" :class="modalTitleClass">this browser only</strong>.
           </p>
           <p class="m-0 text-[12px] leading-relaxed" :class="modalBodyClass">
-            solomonmarvelous.com is operated by Solomon Marvelous. This choice is stored locally in your browser. For
+            solomonmarvel.com is operated by Solomon Marvelous. This choice is stored locally in your browser. For
             privacy questions about this site, email
             <a
-              href="mailto:me@solomonmarvel.com?subject=Privacy%20question%20%E2%80%94%20solomonmarvelous.com"
-              class="underline underline-offset-2"
-              :class="isDark ? 'text-[#c9c7c0] hover:text-[#e8e5de]' : 'text-[#444] hover:text-[#1a1a1a]'"
+              href="mailto:me@solomonmarvel.com?subject=Privacy%20question%20%E2%80%94%20solomonmarvel.com"
+              class="underline underline-offset-2 text-foreground hover:text-foreground"
             >me@solomonmarvel.com</a>.
           </p>
 
           <div
-            class="flex items-start justify-between gap-4 rounded-xl px-4 py-4"
-            :class="isDark ? 'bg-[#141412]' : 'bg-muted'"
+            class="flex items-start justify-between gap-4 rounded-sm px-4 py-4 bg-card"
           >
             <div class="min-w-0">
               <label
                 for="ccpa-opt-out"
-                class="m-0 block cursor-pointer text-[14px] font-medium"
+                class="m-0 block cursor-pointer text-[14px] font-normal"
                 :class="modalTitleClass"
               >
                 Do not share my personal information for ads
@@ -255,7 +251,7 @@ function rowBorderClass() {
         </div>
 
         <div class="flex justify-end border-t px-5 py-4" :class="rowBorderClass">
-          <Button type="button" variant="default" size="sm" class="text-[12px] font-semibold" @click="savePrivacyChoice">
+          <Button type="button" variant="default" size="sm" class="text-[12px] font-normal" @click="savePrivacyChoice">
             Save choice
           </Button>
         </div>

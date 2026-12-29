@@ -10,25 +10,21 @@ defineProps<{
 <template>
   <section aria-label="Questions about working with Solomon Marvelous" class="mb-12">
     <h2
-      class="text-[11px] uppercase tracking-wider mb-4"
-      :class="isDark ? 'text-[#444]' : 'text-[#aaa]'"
+      class="text-[11px] uppercase tracking-wider mb-4 text-muted-foreground"
       data-writing-label
     >Questions buyers ask</h2>
-    <ul class="list-none p-0 m-0" aria-label="Frequently asked questions">
+    <ul class="list-none p-0 m-0 lg:grid lg:grid-cols-2 lg:gap-x-16" aria-label="Frequently asked questions">
       <li
         v-for="item in items"
         :key="item.question"
         data-writing-row
-        class="border-b py-3 last:border-0"
-        :class="isDark ? 'border-[#1e1e1c]' : 'border-[#e8e5de]'"
+        class="border-b py-3 last:border-0 border-border lg:border-b-0 lg:border-t"
       >
         <p
-          class="text-[13px] font-medium mb-1"
-          :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'"
+          class="text-[13px] font-normal mb-1 text-foreground"
         >{{ item.question }}</p>
         <p
-          class="text-[12px] leading-[1.65]"
-          :class="isDark ? 'text-[#666]' : 'text-[#777]'"
+          class="text-[12px] leading-[1.65] text-muted-foreground"
         >{{ item.answer }}</p>
       </li>
     </ul>

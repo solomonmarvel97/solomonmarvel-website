@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { positioning } from '@/profile/positioning'
 import type { InquiryIntent } from '@/profile/inquiries'
+import BadgerPeek from './BadgerPeek.vue'
 
 defineProps<{
   isDark: boolean
@@ -13,20 +14,19 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="flex flex-wrap items-center justify-between gap-4 rounded-xl px-4 py-3 mb-8"
-    :class="isDark ? 'bg-[#141412]' : 'bg-white'"
+    class="relative mt-20 flex flex-wrap items-center justify-between gap-4 rounded-sm px-4 py-3 mb-8 border border-border bg-card lg:mt-0"
   >
+    <BadgerPeek />
     <div class="flex flex-col gap-0.5 min-w-0">
       <div class="flex items-center gap-2">
-        <span class="text-[12px] font-medium" :class="isDark ? 'text-[#e8e5de]' : 'text-[#1a1a1a]'">{{ positioning.availabilityTitle }}</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+        <span class="text-[12px] font-normal text-foreground">{{ positioning.availabilityTitle }}</span>
+        <span class="w-1.5 h-1.5 rounded-sm bg-emerald-500 animate-pulse shrink-0" />
       </div>
-      <p class="text-[11px] leading-snug" :class="isDark ? 'text-[#555]' : 'text-[#999]'">{{ positioning.availabilitySubtitle }}</p>
+      <p class="text-[11px] leading-snug text-muted-foreground">{{ positioning.availabilitySubtitle }}</p>
     </div>
     <button
       type="button"
-      class="shrink-0 text-[11px] font-medium px-3 py-1.5 rounded-full transition-colors"
-      :class="isDark ? 'bg-[#e8e5de] text-[#111110] hover:bg-white' : 'bg-[#1a1a1a] text-white hover:bg-[#333]'"
+      class="btn btn-primary shrink-0"
       @click="emit('inquiry', 'engagement')"
     >{{ positioning.availabilityCta }} →</button>
   </div>

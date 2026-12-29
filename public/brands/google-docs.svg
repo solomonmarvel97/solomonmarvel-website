@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Google Docs">
+  <title>Google Docs</title>
+  <path fill="#4285F4" d="M4.909 0h9.818l6 6v16.364c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0z"/>
+  <path fill="#A1C2FA" d="M14.727 0v4.364c0 .904.732 1.636 1.636 1.636h4.364z"/>
+  <path fill="#fff" d="M7.091 9.273h9.818v1.363H7.091zm0 3.273h9.818v1.363H7.091zm0 3.272h7.091v1.364H7.091z"/>
+</svg>

@@ -66,13 +66,13 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 8px)",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       /**
        * 3D button depth - same stack as `archive/ui` + aliases matching your design tokens

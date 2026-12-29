@@ -120,7 +120,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ].filter((line): line is string => line !== null)
 
   const textLines = [
-    `New ${config.emailLabel.toLowerCase()} from solomonmarvelous.com`,
+    `New ${config.emailLabel.toLowerCase()} from solomonmarvel.com`,
     '',
     ...detailLines,
   ]
@@ -160,7 +160,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           <tr>
             <td style="padding: 20px 32px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px; line-height: 1.5;">
               Solomon Marvelous · Vertical AI integrations<br />
-              <a href="https://solomonmarvelous.com" style="color: #4b5563;">solomonmarvelous.com</a>
+              <a href="https://www.solomonmarvel.com" style="color: #4b5563;">solomonmarvel.com</a>
             </td>
           </tr>
         </table>

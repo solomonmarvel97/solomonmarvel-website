@@ -26,3 +26,5 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+tools/badger-render/badger
+tools/badger-render/honey-badger-*.png
