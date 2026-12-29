@@ -91,7 +91,7 @@ function rowBorderClass() {
           :class="rowBorderClass"
         >
           <h2 class="m-0 pr-8 text-[1.125rem] font-normal leading-snug" :class="modalTitleClass">
-            Cookies &amp; storage - solomonmarvelous.com
+            Cookies &amp; storage - solomonmarvel.com
           </h2>
           <button
             type="button"
@@ -222,10 +222,10 @@ function rowBorderClass() {
             preference on <strong class="font-normal" :class="modalTitleClass">this browser only</strong>.
           </p>
           <p class="m-0 text-[12px] leading-relaxed" :class="modalBodyClass">
-            solomonmarvelous.com is operated by Solomon Marvelous. This choice is stored locally in your browser. For
+            solomonmarvel.com is operated by Solomon Marvelous. This choice is stored locally in your browser. For
             privacy questions about this site, email
             <a
-              href="mailto:me@solomonmarvel.com?subject=Privacy%20question%20%E2%80%94%20solomonmarvelous.com"
+              href="mailto:me@solomonmarvel.com?subject=Privacy%20question%20%E2%80%94%20solomonmarvel.com"
               class="underline underline-offset-2 text-foreground hover:text-foreground"
             >me@solomonmarvel.com</a>.
           </p>

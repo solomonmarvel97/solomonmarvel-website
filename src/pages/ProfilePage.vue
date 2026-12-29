@@ -26,14 +26,14 @@ const imageAlt = seo.imageAlt
 usePageMeta({
   title,
   description,
-  canonical: 'https://solomonmarvelous.com/',
+  canonical: 'https://www.solomonmarvel.com/',
   keywords: seo.keywords,
   og: {
     type: 'profile',
     title,
     description,
-    url: 'https://solomonmarvelous.com/',
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    url: 'https://www.solomonmarvel.com/',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageWidth: 1200,
     imageHeight: 630,
     imageAlt,
@@ -41,7 +41,7 @@ usePageMeta({
   twitter: {
     title,
     description,
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageAlt,
   },
 })

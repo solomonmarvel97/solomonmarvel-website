@@ -64,8 +64,8 @@ export function useProfilePageAnimations(root: Ref<HTMLElement | null>) {
       }
 
       // ── Interaction: cover parallax on scroll ─────────────────────────
-      const coverImg = cover?.querySelector<HTMLElement>('img')
-      if (coverImg) {
+      const coverImg = cover?.querySelectorAll<HTMLElement>('img')
+      if (coverImg?.length) {
         gsap.to(coverImg, {
           yPercent: 22,
           ease: 'none',
@@ -97,35 +97,6 @@ export function useProfilePageAnimations(root: Ref<HTMLElement | null>) {
         window.removeEventListener('pointermove', onMouseMove)
         spotlight.remove()
       })
-
-      // ── Interaction: avatar float loop + hover scale ──────────────────
-      if (avatar) {
-        const floatTween = gsap.to(avatar, {
-          y: -3, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.8,
-        })
-
-        const avatarEnter = () => {
-          floatTween.pause()
-          gsap.to(avatar, { scale: 1.1, y: -5, duration: 0.18, ease: 'power2.out' })
-        }
-
-        const avatarLeave = () => {
-          gsap.to(avatar, {
-            scale: 1, y: 0, duration: 0.22, ease: 'power2.out',
-            onComplete: () => {
-              floatTween.resume()
-            },
-          })
-        }
-
-        avatar.addEventListener('pointerenter', avatarEnter)
-        avatar.addEventListener('pointerleave', avatarLeave)
-        disposers.push(() => {
-          avatar.removeEventListener('pointerenter', avatarEnter)
-          avatar.removeEventListener('pointerleave', avatarLeave)
-          gsap.killTweensOf(avatar)
-        })
-      }
 
       // ── Interaction: name magnetic pull ───────────────────────────────
       const nameEl = el.querySelector<HTMLElement>('[data-name]')

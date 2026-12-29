@@ -119,7 +119,7 @@ onUnmounted(() => {
         class="relative z-10 h-32 w-32 shrink-0 cursor-pointer sm:h-44 sm:w-44"
         @click="avatarOpen = true"
       >
-        <div class="h-full w-full overflow-hidden rounded-sm bg-muted ring-4 ring-background">
+        <div class="h-full w-full overflow-hidden rounded-sm bg-muted ring-1 ring-background">
           <AvatarBalloons :is-dark="isDark" />
           <img
             src="/profile/profile.webp?v=3"

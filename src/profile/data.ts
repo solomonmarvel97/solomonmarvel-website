@@ -1,21 +1,3 @@
-export const coverImages = [
-  'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg',
-  'https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg',
-  'https://images.pexels.com/photos/355321/pexels-photo-355321.jpeg',
-  'https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg',
-  'https://images.pexels.com/photos/1261728/pexels-photo-1261728.jpeg',
-  'https://images.pexels.com/photos/1287145/pexels-photo-1287145.jpeg',
-  'https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg',
-  'https://images.pexels.com/photos/1287075/pexels-photo-1287075.jpeg',
-  'https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg',
-  'https://images.pexels.com/photos/1133957/pexels-photo-1133957.jpeg',
-  'https://images.pexels.com/photos/1192671/pexels-photo-1192671.jpeg',
-  'https://images.pexels.com/photos/2662116/pexels-photo-2662116.jpeg',
-  'https://images.pexels.com/photos/1619317/pexels-photo-1619317.jpeg',
-  'https://images.pexels.com/photos/235621/pexels-photo-235621.jpeg',
-  'https://images.pexels.com/photos/1421903/pexels-photo-1421903.jpeg',
-] as const
-
 export const businessOfferings = [
   {
     title: 'Vertical AI integration',

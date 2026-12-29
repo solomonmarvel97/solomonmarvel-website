@@ -13,15 +13,15 @@ defineProps<{
 usePageMeta({
   title: seo.aboutTitle,
   description: seo.aboutDescription,
-  canonical: 'https://solomonmarvelous.com/about',
+  canonical: 'https://www.solomonmarvel.com/about',
   keywords:
     'About Marv Solomon, Solomon Marvelous story, vertical AI expert, Lagos Nigeria, Boltcliq, JobBox, production AI',
   og: {
     type: 'profile',
     title: seo.aboutTitle,
     description: seo.aboutDescription,
-    url: 'https://solomonmarvelous.com/about',
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    url: 'https://www.solomonmarvel.com/about',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageWidth: 1200,
     imageHeight: 630,
     imageAlt: seo.imageAlt,
@@ -29,7 +29,7 @@ usePageMeta({
   twitter: {
     title: seo.aboutTitle,
     description: seo.aboutDescription,
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageAlt: seo.imageAlt,
   },
 })

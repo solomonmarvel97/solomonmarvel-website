@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { PhList, PhX, PhDotsThreeVertical, PhImage, PhSun, PhMoon, PhMonitor } from '@phosphor-icons/vue'
+import { PhList, PhX, PhSun, PhMoon, PhMonitor } from '@phosphor-icons/vue'
 import { haptic } from '@/lib/haptics'
 import { useTheme } from '@/composables/useTheme'
 
@@ -10,7 +10,6 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-  changeWallpaper: []
   toggleTheme: []
 }>()
 
@@ -23,7 +22,6 @@ const themeStates = {
 }
 const themeState = computed(() => themeStates[mode.value])
 const menuOpen = ref(false)
-const controlsOpen = ref(false)
 const navRoot = ref<HTMLElement | null>(null)
 let mqCleanup: (() => void) | undefined
 
@@ -43,33 +41,15 @@ function closeMenu() {
   document.body.style.overflow = ''
 }
 
-function closeControls() {
-  controlsOpen.value = false
-}
-
 function toggleMenu() {
-  closeControls()
   menuOpen.value = !menuOpen.value
   document.body.style.overflow = menuOpen.value ? 'hidden' : ''
   if (menuOpen.value) haptic.toggleOpen()
   else haptic.toggleClose()
 }
 
-function toggleControls() {
-  closeMenu()
-  controlsOpen.value = !controlsOpen.value
-  if (controlsOpen.value) haptic.toggleOpen()
-  else haptic.toggleClose()
-}
-
 function onTheme() {
   emit('toggleTheme')
-  haptic.tap()
-  closeControls()
-}
-
-function onWallpaper() {
-  emit('changeWallpaper')
   haptic.tap()
 }
 
@@ -77,13 +57,11 @@ function onDocPointer(e: PointerEvent) {
   if (!navRoot.value) return
   if (navRoot.value.contains(e.target as Node)) return
   closeMenu()
-  closeControls()
 }
 
 function onKey(e: KeyboardEvent) {
   if (e.key !== 'Escape') return
   closeMenu()
-  closeControls()
 }
 
 function onMqChange(e: MediaQueryListEvent) {
@@ -92,7 +70,6 @@ function onMqChange(e: MediaQueryListEvent) {
 
 watch(() => route.path, () => {
   closeMenu()
-  closeControls()
 })
 
 onMounted(() => {
@@ -173,35 +150,6 @@ function desktopLinkClass(active: boolean) {
             <component :is="themeState.icon" :key="mode" :size="18" aria-hidden="true" />
           </Transition>
         </button>
-        <button
-          type="button"
-          class="flex"
-          :class="iconBtnClass()"
-          aria-label="More options"
-          title="More options"
-          :aria-expanded="controlsOpen"
-          aria-controls="appearance-menu"
-          aria-haspopup="menu"
-          @click="toggleControls"
-        >
-          <PhDotsThreeVertical :size="18" weight="bold" />
-        </button>
-        <div
-          v-show="controlsOpen"
-          id="appearance-menu"
-          role="menu"
-          class="absolute right-0 top-full z-50 mt-1 min-w-[220px] rounded-sm border py-1 shadow-lg border-border bg-background"
-        >
-          <button
-            type="button"
-            role="menuitem"
-            class="flex min-h-11 w-full items-center gap-2.5 px-3 text-left text-[13px] font-normal transition-colors touch-manipulation text-foreground hover:bg-accent"
-            @click="onWallpaper"
-          >
-            <PhImage :size="16" weight="bold" class="w-5 shrink-0" />
-            Change wallpaper
-          </button>
-        </div>
         <button
           type="button"
           class="flex md:hidden"

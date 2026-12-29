@@ -80,7 +80,7 @@ function profileIconCircleClass() {
           v-if="bannerSurfaceVisible"
           class="pointer-events-auto w-full px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 sm:pt-3 bg-background/95 backdrop-blur-md"
           role="region"
-          aria-label="Cookie and storage preferences for solomonmarvelous.com"
+          aria-label="Cookie and storage preferences for solomonmarvel.com"
         >
           <div
             class="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"

@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="relative mt-32 flex flex-wrap items-center justify-between gap-4 rounded-sm px-4 py-3 mb-8 border border-border bg-card lg:mt-0"
+    class="relative mt-20 flex flex-wrap items-center justify-between gap-4 rounded-sm px-4 py-3 mb-8 border border-border bg-card lg:mt-0"
   >
     <BadgerPeek />
     <div class="flex flex-col gap-0.5 min-w-0">

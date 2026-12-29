@@ -5,7 +5,6 @@ import { gsap, prefersReducedMotion } from '@/lib/gsap'
 import { useProfilePageAnimations } from '@/composables/useProfilePageAnimations'
 import { useTheme } from '@/composables/useTheme'
 import { useProfileClockWeather } from '@/composables/useProfileClockWeather'
-import { coverImages } from '@/profile/data'
 import { faqs } from '@/profile/positioning'
 import ProfileLoadingBar from '@/components/profile/ProfileLoadingBar.vue'
 import BirthdayCelebration from '@/components/BirthdayCelebration.vue'
@@ -22,7 +21,6 @@ import HireInquiryDialog from '@/components/profile/HireInquiryDialog.vue'
 import type { InquiryIntent } from '@/profile/inquiries'
 
 const route = useRoute()
-const coverImage = ref('')
 const pageLoading = ref(true)
 const hireDialogOpen = ref(false)
 const inquiryIntent = ref<InquiryIntent>('engagement')
@@ -34,17 +32,6 @@ function openInquiry(intent: InquiryIntent = 'engagement') {
 
 const pageRoot = ref<HTMLElement | null>(null)
 useProfilePageAnimations(pageRoot)
-
-function pickCover(exclude = '') {
-  const current = exclude.split('?')[0]
-  const pool = coverImages.filter(src => src !== current)
-  const list = pool.length ? pool : coverImages
-  return list[Math.floor(Math.random() * list.length)] + '?auto=compress&cs=tinysrgb&w=1200&h=400&fit=crop'
-}
-
-function changeWallpaper() {
-  coverImage.value = pickCover(coverImage.value)
-}
 
 const { isDark, toggleTheme: _toggleTheme } = useTheme()
 
@@ -70,7 +57,6 @@ const mainLabel = computed(() => {
 })
 
 onMounted(() => {
-  coverImage.value = pickCover()
   setTimeout(() => { pageLoading.value = false }, 900)
 })
 </script>
@@ -89,14 +75,10 @@ onMounted(() => {
 
     <ProfilePageNav
       :is-dark="isDark"
-      @change-wallpaper="changeWallpaper"
       @toggle-theme="toggleTheme"
     />
 
-    <ProfileCoverSection
-      :is-dark="isDark"
-      :cover-image="coverImage"
-    />
+    <ProfileCoverSection :is-dark="isDark" />
 
     <main id="main-content" class="scroll-mt-16" :aria-label="mainLabel">
       <ProfileAvatarSection :is-dark="isDark" />

@@ -26,4 +26,4 @@ Vue 3, Vue Router, Vite, TypeScript, Tailwind CSS, GSAP, Radix Vue, Phosphor Ico
 
 ## Live site
 
-[https://solomonmarvelous.com/](https://solomonmarvelous.com/)
+[https://www.solomonmarvel.com/](https://www.solomonmarvel.com/)

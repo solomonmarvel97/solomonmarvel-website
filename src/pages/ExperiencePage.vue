@@ -17,14 +17,14 @@ const description = seo.experienceDescription
 usePageMeta({
   title,
   description,
-  canonical: 'https://solomonmarvelous.com/experience',
+  canonical: 'https://www.solomonmarvel.com/experience',
   keywords: seo.keywords,
   og: {
     type: 'profile',
     title,
     description,
-    url: 'https://solomonmarvelous.com/experience',
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    url: 'https://www.solomonmarvel.com/experience',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageWidth: 1200,
     imageHeight: 630,
     imageAlt: seo.imageAlt,
@@ -32,7 +32,7 @@ usePageMeta({
   twitter: {
     title,
     description,
-    image: 'https://solomonmarvelous.com/profile/og-banner.png',
+    image: 'https://www.solomonmarvel.com/profile/og-banner.png',
     imageAlt: seo.imageAlt,
   },
 })
