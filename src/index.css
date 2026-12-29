@@ -2,63 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* shadcn-vue neutral (new-york) - matches archive/ui/components.json */
+/* The only font on the site. Weights stop at 400, so nothing can render heavier. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 300 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Same light and dark colours as the JobBox app (JobBox-Core/frontend/src/style.css). */
 @layer base {
   :root {
-    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif,
+    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif,
       "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --font-mono: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --background: 0 0% 98%;
+    --foreground: 240 3% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 240 3% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
+    --popover-foreground: 240 3% 12%;
+    --primary: 240 3% 12%;
+    --primary-foreground: 0 0% 100%;
     /* Filled-button scale (matches reference: primary-700 / 800 / 200 / focus ring) */
-    --primary-700: 0 0% 9%;
-    --primary-800: 0 0% 12%;
-    --primary-200: 0 0% 88%;
-    --primary-100: 0 0% 9%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    --primary-700: 240 3% 12%;
+    --primary-800: 240 3% 18%;
+    --primary-200: 0 0% 90%;
+    --primary-100: 0 0% 70%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 240 3% 12%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 240 2% 53%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 240 3% 12%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 0.5rem;
+    --border: 0 0% 93%;
+    --input: 0 0% 93%;
+    --ring: 0 0% 70%;
+    --radius: 12px;
   }
 
   .dark {
-    --background: 10 5% 6%;
-    --foreground: 40 14% 90%;
-    --card: 10 5% 9%;
-    --card-foreground: 40 14% 90%;
-    --popover: 10 5% 9%;
-    --popover-foreground: 40 14% 90%;
-    --primary: 40 14% 90%;
-    --primary-foreground: 10 5% 6%;
-    --primary-700: 40 14% 82%;
-    --primary-800: 40 14% 75%;
-    --primary-200: 10 5% 20%;
-    --primary-100: 40 14% 90%;
-    --secondary: 0 0% 11%;
-    --secondary-foreground: 40 14% 90%;
-    --muted: 0 0% 13%;
-    --muted-foreground: 0 0% 47%;
-    --accent: 0 0% 13%;
-    --accent-foreground: 40 14% 90%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 4%;
+    --primary-700: 0 0% 100%;
+    --primary-800: 0 0% 90%;
+    --primary-200: 0 0% 20%;
+    --primary-100: 0 0% 24%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 96%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 40 14% 90%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 40 14% 90%;
+    --border: 0 0% 14%;
+    --input: 0 0% 22%;
+    --ring: 0 0% 24%;
   }
 }
 
@@ -67,6 +76,40 @@
   [data-component-id="global-nav-mega-menu"] a:hover span:first-of-type,
   [data-component-id="global-nav-mega-menu"] a:hover > span {
     color: #0969da;
+  }
+}
+
+@layer components {
+  /*
+   * The one text button on the site. Pair it with:
+   * .btn-primary  the main action, one per area
+   * .btn-neutral  repeated actions in a list
+   * .btn-outline  secondary actions beside a main one
+   */
+  .btn {
+    @apply inline-flex h-8 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent px-3 text-[13px] font-normal leading-none no-underline touch-manipulation;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/85;
+  }
+
+  .btn-neutral {
+    @apply bg-foreground/10 text-foreground hover:bg-foreground/[0.16];
+  }
+
+  .btn-outline {
+    @apply border-input bg-transparent text-foreground hover:border-foreground/40 hover:bg-foreground/5;
   }
 }
 
@@ -90,6 +133,20 @@
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     font-family: var(--font-sans);
+    font-weight: 300;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  b,
+  strong,
+  th {
+    font-weight: 400;
   }
 
   @media (prefers-reduced-motion: no-preference) {

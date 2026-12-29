@@ -3,10 +3,9 @@ import { ref, onMounted } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { useProfileSectionAnimations } from '@/composables/useProfilePageAnimations'
 import { injectSectionStructuredData } from '@/profile/injectStructuredData'
-import { companies, experience } from '@/profile/data'
+import { experience } from '@/profile/data'
 import { seo } from '@/profile/positioning'
 import ProfileExperienceSection from '@/components/profile/ProfileExperienceSection.vue'
-import ProfileCompaniesSection from '@/components/profile/ProfileCompaniesSection.vue'
 
 defineProps<{
   isDark: boolean
@@ -55,6 +54,5 @@ onMounted(() => {
 <template>
   <div ref="pageRoot">
     <ProfileExperienceSection :is-dark="isDark" :experience="experience" />
-    <ProfileCompaniesSection :is-dark="isDark" :companies="companies" />
   </div>
 </template>

@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
-import { useTheme } from '@/composables/useTheme'
 import { hydratePrivacyConsent, usePrivacyConsent } from '@/composables/usePrivacyConsent'
 import { PhX } from '@phosphor-icons/vue'
 
-const { isDark } = useTheme()
 const {
   shouldShowCookieBanner,
   consentDecisionRecorded,
@@ -46,23 +44,17 @@ function onDismissBanner() {
 
 /** Matches ProfilePage pill CTAs (consulting card + bottom CTA). */
 function profilePrimaryPillClass() {
-  return [
-    'inline-flex items-center justify-center text-[11px] font-medium px-3 py-1.5 rounded-full transition-colors',
-    isDark.value ? 'bg-[#e8e5de] text-[#111110] hover:bg-white' : 'bg-[#1a1a1a] text-white hover:bg-[#333]',
-  ].join(' ')
+  return 'btn btn-primary'
 }
 
 function profileOutlinePillClass() {
-  return [
-    'inline-flex items-center justify-center text-[11px] font-medium px-3 py-1.5 rounded-full transition-colors border',
-    isDark.value ? 'border-[#2a2a28] text-[#aaa] hover:text-[#e8e5de]' : 'border-[#d8d5ce] text-[#555] hover:text-[#1a1a1a]',
-  ].join(' ')
+  return 'btn btn-outline'
 }
 
 function profileIconCircleClass() {
   return [
-    'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-    isDark.value ? 'bg-[#2a2a28] text-[#aaa] hover:text-[#e8e5de]' : 'bg-[#e8e5de] text-[#555] hover:text-[#1a1a1a]',
+    'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-colors',
+    'bg-muted text-foreground/80 hover:text-foreground',
   ].join(' ')
 }
 </script>
@@ -86,8 +78,7 @@ function profileIconCircleClass() {
       >
         <div
           v-if="bannerSurfaceVisible"
-          class="pointer-events-auto w-full px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 sm:pt-3"
-          :class="isDark ? 'bg-[#0d0d0c]/95 backdrop-blur-md' : 'bg-background/95 backdrop-blur-md'"
+          class="pointer-events-auto w-full px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 sm:pt-3 bg-background/95 backdrop-blur-md"
           role="region"
           aria-label="Cookie and storage preferences for solomonmarvelous.com"
         >
@@ -95,10 +86,9 @@ function profileIconCircleClass() {
             class="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
           >
             <p
-              class="m-0 max-w-none flex-1 min-w-0 text-[12px] leading-snug sm:max-w-[min(100%,42rem)] sm:text-[13px] sm:leading-relaxed"
-              :class="isDark ? 'text-[#b5b3ac]' : 'text-muted-foreground'"
+              class="m-0 max-w-none flex-1 min-w-0 text-[12px] leading-snug sm:max-w-[min(100%,42rem)] sm:text-[13px] sm:leading-relaxed text-muted-foreground"
             >
-              <strong class="font-medium" :class="isDark ? 'text-[#e8e5de]' : 'text-foreground'">Solomon Marvelous</strong>
+              <strong class="font-normal text-foreground">Solomon Marvelous</strong>
               uses browser storage for essential operation, your theme choice, and-if you allow
               it-analytics and marketing cookies.
             </p>

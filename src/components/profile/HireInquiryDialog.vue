@@ -79,17 +79,15 @@ function onDialogOpen(v: boolean) {
 
 function inputClass() {
   return [
-    'w-full rounded-lg border px-3 py-2 text-[13px] outline-none transition-colors',
-    props.isDark
-      ? 'border-[#2a2a28] bg-[#141412] text-[#e8e5de] placeholder:text-[#555] focus:border-[#555]'
-      : 'border-[#e0ddd6] bg-[#faf9f6] text-[#1a1a1a] placeholder:text-[#aaa] focus:border-[#bbb]',
+    'w-full rounded-sm border px-3 py-2 text-[13px] outline-none transition-colors',
+    'border-input bg-background text-foreground placeholder:text-muted-foreground focus:border-ring',
   ].join(' ')
 }
 
 function labelClass() {
   return [
-    'mb-1.5 block text-[12px] font-medium',
-    props.isDark ? 'text-[#c9c7c0]' : 'text-[#444]',
+    'mb-1.5 block text-[12px] font-normal',
+    'text-foreground',
   ].join(' ')
 }
 
@@ -142,28 +140,24 @@ async function onSubmit() {
   <Dialog :open="open" @update:open="onDialogOpen">
     <DialogContent :is-dark="isDark" :close-on-outside="false" @close="close">
       <div
-        class="relative w-[min(92vw,440px)] max-h-[min(85vh,640px)] overflow-y-auto rounded-2xl shadow-2xl"
-        :class="isDark ? 'bg-[#1a1a18] ring-1 ring-white/10' : 'bg-white ring-1 ring-black/10'"
+        class="relative w-[min(92vw,440px)] max-h-[min(85vh,640px)] overflow-y-auto rounded-sm shadow-2xl bg-card ring-1 ring-border"
       >
         <div
-          class="sticky top-0 z-[1] flex items-start justify-between gap-3 border-b px-5 py-4"
-          :class="isDark ? 'bg-[#1a1a18] border-[#2a2a28]' : 'bg-white border-[#e8eaed]'"
+          class="sticky top-0 z-[1] flex items-start justify-between gap-3 border-b px-5 py-4 bg-card border-border"
         >
           <div class="min-w-0 pr-8">
             <h2
-              class="m-0 text-[1.125rem] font-semibold leading-snug"
-              :class="isDark ? 'text-[#e8e5de]' : 'text-[#1a1a1a]'"
+              class="m-0 text-[1.125rem] font-normal leading-snug text-foreground"
             >
               {{ config.title }}
             </h2>
-            <p class="mt-1 mb-0 text-[12px] leading-snug" :class="isDark ? 'text-[#888]' : 'text-[#888]'">
+            <p class="mt-1 mb-0 text-[12px] leading-snug text-muted-foreground">
               {{ config.subtitle }}
             </p>
           </div>
           <button
             type="button"
-            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors"
-            :class="isDark ? 'text-[#aaa] hover:bg-white/10 hover:text-[#e8e5de]' : 'text-[#555] hover:bg-black/5 hover:text-[#1a1a1a]'"
+            class="absolute right-3 top-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-colors text-foreground/80 hover:bg-accent hover:text-foreground"
             aria-label="Close"
             @click="close"
           >
@@ -172,13 +166,13 @@ async function onSubmit() {
         </div>
 
         <div v-if="success" class="px-5 py-8 text-center">
-          <p class="m-0 text-[15px] font-medium" :class="isDark ? 'text-[#e8e5de]' : 'text-[#1a1a1a]'">
+          <p class="m-0 text-[15px] font-normal text-foreground">
             {{ config.successTitle }}
           </p>
-          <p class="mt-2 mb-6 text-[13px] leading-relaxed" :class="isDark ? 'text-[#888]' : 'text-[#666]'">
+          <p class="mt-2 mb-6 text-[13px] leading-relaxed text-muted-foreground">
             {{ config.successBody }}
           </p>
-          <Button type="button" variant="default" size="sm" class="text-[12px] font-semibold" @click="close">
+          <Button type="button" variant="default" size="sm" class="text-[12px] font-normal" @click="close">
             Close
           </Button>
         </div>
@@ -220,7 +214,7 @@ async function onSubmit() {
 
             <div>
               <label :for="fieldId('company')" :class="labelClass()">
-                Company <span class="font-normal opacity-60">(optional)</span>
+                Company <span class="font-light opacity-60">(optional)</span>
               </label>
               <input
                 :id="fieldId('company')"
@@ -236,7 +230,7 @@ async function onSubmit() {
             <div v-for="field in config.fields" :key="field.key">
               <label :for="fieldId(field.key)" :class="labelClass()">
                 {{ field.label }}
-                <span v-if="!field.required" class="font-normal opacity-60">(optional)</span>
+                <span v-if="!field.required" class="font-light opacity-60">(optional)</span>
               </label>
               <textarea
                 v-if="field.type === 'textarea'"
@@ -270,17 +264,13 @@ async function onSubmit() {
           </div>
 
           <div
-            class="flex justify-end gap-2 border-t px-5 py-4"
-            :class="isDark ? 'border-[#2a2a28]' : 'border-[#e8eaed]'"
+            class="flex justify-end gap-2 border-t px-5 py-4 border-border"
           >
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              class="text-[12px]"
-              :class="isDark
-                ? 'text-[#aaa] hover:bg-white/10 hover:text-[#e8e5de]'
-                : 'text-[#555] hover:bg-black/5 hover:text-[#1a1a1a]'"
+              class="text-[12px] text-foreground/80 hover:bg-accent hover:text-foreground"
               :disabled="submitting"
               @click="close"
             >
@@ -290,7 +280,7 @@ async function onSubmit() {
               type="submit"
               variant="default"
               size="sm"
-              class="gap-1 text-[12px] font-semibold"
+              class="gap-1 text-[12px] font-normal"
               :disabled="submitting"
             >
               <PhSpinner v-if="submitting" :size="13" weight="bold" class="animate-spin" aria-hidden="true" />

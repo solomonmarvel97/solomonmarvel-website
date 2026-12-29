@@ -15,19 +15,16 @@ const emit = defineEmits<{
 <template>
   <section aria-label="How Solomon Marvelous helps businesses scale with AI" class="mb-10">
     <h2
-      class="text-[11px] uppercase tracking-wider mb-4"
-      :class="isDark ? 'text-[#444]' : 'text-[#aaa]'"
+      class="text-[11px] uppercase tracking-wider mb-4 text-muted-foreground"
       data-writing-label
     >{{ positioning.pitchHeading }}</h2>
     <p
-      class="text-[12px] italic mb-4"
-      :class="isDark ? 'text-[#666]' : 'text-[#888]'"
+      class="text-[12px] italic mb-4 text-muted-foreground"
       data-writing-row
     >{{ positioning.contrarian }}</p>
 
     <div
-      class="text-[13px] leading-[1.65] space-y-3 mb-5"
-      :class="isDark ? 'text-[#aaa]' : 'text-[#333]'"
+      class="text-[13px] leading-[1.65] space-y-3 mb-5 text-foreground/80"
     >
       <p data-writing-row>{{ positioning.salesHook }}</p>
       <p data-writing-row>{{ positioning.salesProblem }}</p>
@@ -36,8 +33,7 @@ const emit = defineEmits<{
       <p data-writing-row>
         <button
           type="button"
-          class="underline underline-offset-2"
-          :class="isDark ? 'text-[#ccc] decoration-[#444]' : 'text-[#333] decoration-[#bbb]'"
+          class="underline underline-offset-2 text-foreground decoration-muted-foreground/50"
           @click="emit('inquiry', 'engagement')"
         >{{ positioning.salesCta }}</button>
       </p>
@@ -48,16 +44,13 @@ const emit = defineEmits<{
         v-for="item in offerings"
         :key="item.title"
         data-writing-row
-        class="py-2 border-b last:border-0"
-        :class="isDark ? 'border-[#1e1e1c]' : 'border-[#e8e5de]'"
+        class="py-2 border-b last:border-0 border-border"
       >
         <p
-          class="text-[13px] font-medium mb-0.5"
-          :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'"
+          class="text-[13px] font-normal mb-0.5 text-foreground"
         >{{ item.title }}</p>
         <p
-          class="text-[12px] leading-[1.6]"
-          :class="isDark ? 'text-[#666]' : 'text-[#777]'"
+          class="text-[12px] leading-[1.6] text-muted-foreground"
         >{{ item.description }}</p>
       </li>
     </ul>
