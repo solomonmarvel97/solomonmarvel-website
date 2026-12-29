@@ -194,3 +194,15 @@
   overflow-x: hidden;
   overflow-y: auto;
 }
+
+/* Touch screens: a 44px tap area around the 32px buttons, without changing how they look. */
+@media (pointer: coarse) {
+  .btn {
+    position: relative;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+}

@@ -166,6 +166,12 @@ onUnmounted(() => {
   width: 150px;
   height: 113px;
 }
+/* One-line card: keep his claws off the button on the right. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .badger-peek {
+    right: 200px;
+  }
+}
 .badger-window {
   position: absolute;
   inset: -24px -34px 0 -14px;
